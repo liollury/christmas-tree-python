@@ -50,13 +50,13 @@ def add_trunk(levels=10):
     trunk_line = spaces + colors['brown'] + '||' + colors['reset']
     return [trunk_line for _ in range(2)]
 
-def animate_text(text, width=30):
+def animate_text(text, width):
     animated_text = ''
     for char in text:
         color = random.choice(['red','yellow','blue','magenta','cyan'])
         animated_text += colors[color] + char
     animated_text += colors['reset']
-    padding = ' ' * ((width - len(text) - 2) // 2)
+    padding = ' ' * ((width - len(text)) // 2 + 1)
     return padding + animated_text
 
 def animate_tree(levels=12, frames=50, delay=0.2, text="Your text here"):
@@ -70,11 +70,11 @@ def animate_tree(levels=12, frames=50, delay=0.2, text="Your text here"):
             print(line)
         for line in trunk:
             print(line)
-        print(animate_text(text))
+        print(animate_text(text, levels * 2))
         sys.stdout.flush()
         time.sleep(delay)
 
 if __name__ == "__main__":
     # Affiche des lignes vides au démarrage pour "réserver" l'espace
     print("\n" * 20)
-    animate_tree(levels=12, frames=100, delay=0.2, text="Bonnes fêtes !!")
+    animate_tree(levels=12, frames=200, delay=0.2, text="Bonnes fêtes !!")
